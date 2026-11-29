@@ -174,6 +174,28 @@ Open your browser and visit:
 
 ---
 
+## Deploying on Render
+
+Deploy this repository as one **Web Service** with the repository root as its root directory (leave Render's **Root Directory** blank). The Express server serves the Vite production build from `client/dist`.
+
+Use these commands:
+
+**Build Command**
+```text
+npm ci --prefix server && npm ci --prefix client && npm run build --prefix client
+```
+
+**Start Command**
+```text
+npm start --prefix server
+```
+
+Set `MONGO_URI` and `JWT_SECRET` in the Render service's environment variables. Leave `VITE_API_URL` unset so the frontend uses the same-origin `/api` endpoints. Render provides `PORT` automatically.
+
+After saving these settings, trigger a deploy. Render builds the frontend before starting Express; `/` and frontend routes serve the website, while `/api/*` continues to use the existing API routes.
+
+---
+
 ## Testing the Project
 1. **Login Page Verification**:
    - Visit `http://localhost:5173` — confirm pure white `#FFFFFF` background, centered Takshashila University logo, User ID field, and Password field with eye toggle.

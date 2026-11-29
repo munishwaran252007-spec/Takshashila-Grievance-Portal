@@ -43,6 +43,14 @@ app.use('/api/auth', authRoutes);
 app.use('/api/complaints', complaintRoutes);
 app.use('/api/users', userRoutes);
 
+const clientDistPath = path.resolve(__dirname, '..', 'client', 'dist');
+app.use(express.static(clientDistPath));
+app.get(/^(?!\/api(?:\/|$)).*/, (req, res, next) => {
+  res.sendFile(path.join(clientDistPath, 'index.html'), (error) => {
+    if (error) next(error);
+  });
+});
+
 app.use(notFound);
 app.use(errorHandler);
 
